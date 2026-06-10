@@ -103,11 +103,16 @@ static void selectConnection(uint8_t connectionId) {
 }
 
 static void selectNextConnection(int8_t direction) {
-    for (int8_t i = ActiveHostConnectionId + direction; i != ActiveHostConnectionId; i += direction) {
-        if (i > ConnectionId_HostConnectionLast) {
+    connection_id_t start = ActiveHostConnectionId;
+    if (start == ConnectionId_Invalid) {
+        HostConnection_SetSelectedConnection(ConnectionId_Invalid);
+        return;
+    }
+    for (int8_t i = (int8_t)start + direction; i != (int8_t)start; i += direction) {
+        if (i > (int8_t)ConnectionId_HostConnectionLast) {
             i = ConnectionId_HostConnectionFirst;
         }
-        if (i < ConnectionId_HostConnectionFirst) {
+        if (i < (int8_t)ConnectionId_HostConnectionFirst) {
             i = ConnectionId_HostConnectionLast;
         }
 
